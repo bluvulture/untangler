@@ -4,7 +4,7 @@ All notable changes to Untangler are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [SemVer](https://semver.org/).
 
-## [0.9.0] – Unreleased (public beta)
+## [0.9.1] – Unreleased (public beta)
 
 ### Added
 - 17 keyboard snap actions (halves, quarters, thirds, maximize, almost
