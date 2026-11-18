@@ -7,6 +7,12 @@ import Meta from 'gi://Meta';
 
 import { recenterWithin } from './geometry.js';
 
+// Mutter 18 (GNOME 50) dropped the MaximizeFlags argument from
+// maximize()/unmaximize(); older Mutter requires it. GI reports the
+// in-argument count as the function's length.
+const MAXIMIZE_ARGS = Meta.Window.prototype.maximize.length > 0
+    ? [Meta.MaximizeFlags.BOTH] : [];
+
 export class WindowMover {
     constructor() {
         this._pendingSources = new Set();
@@ -81,11 +87,11 @@ export class WindowMover {
         // maximizing — it would move the window with stale coordinates and
         // overwrite the dispatcher's `lastApplied = null` marker.
         this._cancelPendingFor(window);
-        window.maximize(Meta.MaximizeFlags.BOTH);
+        window.maximize(...MAXIMIZE_ARGS);
     }
 
     unmaximize(window) {
-        window.unmaximize(Meta.MaximizeFlags.BOTH);
+        window.unmaximize(...MAXIMIZE_ARGS);
     }
 
     // Apply a target rect: unmaximize/untile first and defer one
