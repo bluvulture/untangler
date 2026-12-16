@@ -45,8 +45,10 @@ const MOD_NAMES = {
     control: 'Ctrl', ctrl: 'Ctrl', primary: 'Ctrl',
     shift: 'Shift',
 };
+// Arrow keys pass through as their keysym names (Left, Up, ...), matching
+// Gtk.accelerator_get_label(); Unicode arrow glyphs would stand in for
+// icons, which the EGO review guidelines disallow.
 const KEY_LABELS = {
-    Left: '←', Right: '→', Up: '↑', Down: '↓',
     Return: 'Enter', BackSpace: 'Backspace',
     Page_Up: 'Page Up', Page_Down: 'Page Down',
     space: 'Space',

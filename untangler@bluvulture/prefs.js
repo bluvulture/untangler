@@ -55,16 +55,25 @@ function buildShortcutRow(settings, key, title) {
         valign: Gtk.Align.CENTER,
     });
     row.add_suffix(shortcutLabel);
+    // A real icon, not a Unicode glyph (EGO review guidelines: icons vs.
+    // emojis); shown only while the subtitle carries a warning.
+    const warningIcon = new Gtk.Image({
+        icon_name: 'dialog-warning-symbolic',
+        css_classes: ['warning'],
+        valign: Gtk.Align.CENTER,
+        visible: false,
+    });
+    row.add_prefix(warningIcon);
     const sync = () => {
         const accel = settings.get_strv(key)[0] ?? '';
         shortcutLabel.accelerator = accel;
         // Warn inline about collisions with Untangler's own shortcuts first
         // (they're more likely to be a mistake), then GNOME's.
         const duplicate = untanglerDuplicate(settings, key, accel);
-        if (duplicate)
-            row.subtitle = _('⚠ Also assigned to “%s” in Untangler').replace('%s', _(duplicate));
-        else
-            row.subtitle = conflictWarning(accel);
+        row.subtitle = duplicate
+            ? _('Also assigned to “%s” in Untangler').replace('%s', _(duplicate))
+            : conflictWarning(accel);
+        warningIcon.visible = row.subtitle !== '';
     };
     // Page-level 'changed' listener (below, in buildShortcutsPage) already
     // re-syncs every row — including this one — on any snap-key change, so
@@ -157,7 +166,7 @@ function conflictWarning(accel) {
     if (!accel)
         return '';
     const hit = systemShortcuts().get(normalizeAccel(accel));
-    return hit ? _('⚠ Conflicts with GNOME shortcut “%s”').replace('%s', hit) : '';
+    return hit ? _('Conflicts with GNOME shortcut “%s”').replace('%s', hit) : '';
 }
 
 // --- Conflict detection against Untangler's own shortcuts ---
