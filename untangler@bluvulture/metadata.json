@@ -6,5 +6,5 @@
   "settings-schema": "org.gnome.shell.extensions.untangler",
   "gettext-domain": "untangler",
   "url": "https://github.com/bluvulture/untangler",
-  "version-name": "0.9.1"
+  "version-name": "0.9.2"
 }

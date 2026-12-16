@@ -4,6 +4,18 @@ All notable changes to Untangler are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [SemVer](https://semver.org/).
 
+## [0.9.2] – 2026-12-16
+
+### Added
+- GNOME Shell 49 and 50 support (Ubuntu 26.04 ships 50). Mutter 18's
+  argument-less `maximize()`/`unmaximize()` is detected at runtime, so one
+  build covers GNOME 46–50.
+
+### Changed
+- Preferences show a warning icon on conflicting shortcuts instead of a
+  "⚠" glyph; the top-bar menu spells arrow keys as Left/Right/Up/Down
+  instead of arrow glyphs (EGO review guidelines: icons vs. emojis).
+
 ## [0.9.1] – Unreleased (public beta)
 
 ### Added
