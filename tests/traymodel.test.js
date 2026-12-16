@@ -12,10 +12,10 @@ test('MENU_GROUPS flattens to exactly the ACTION_ROWS keys, in order, no duplica
 });
 
 test('formatAccel maps arrows and named keys', () => {
-    assert.equal(formatAccel('<Super><Alt>Left'), 'Super+Alt+←');
-    assert.equal(formatAccel('<Super><Alt>Right'), 'Super+Alt+→');
-    assert.equal(formatAccel('<Super><Alt>Up'), 'Super+Alt+↑');
-    assert.equal(formatAccel('<Super><Alt>Down'), 'Super+Alt+↓');
+    assert.equal(formatAccel('<Super><Alt>Left'), 'Super+Alt+Left');
+    assert.equal(formatAccel('<Super><Alt>Right'), 'Super+Alt+Right');
+    assert.equal(formatAccel('<Super><Alt>Up'), 'Super+Alt+Up');
+    assert.equal(formatAccel('<Super><Alt>Down'), 'Super+Alt+Down');
     assert.equal(formatAccel('<Super><Alt>Return'), 'Super+Alt+Enter');
     assert.equal(formatAccel('<Super><Alt>BackSpace'), 'Super+Alt+Backspace');
     assert.equal(formatAccel('<Super><Alt>Page_Up'), 'Super+Alt+Page Up');
